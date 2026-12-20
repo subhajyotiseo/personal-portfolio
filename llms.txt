@@ -18,6 +18,7 @@ This website documents Subhajyoti Karmakar's career history, practical SEO capab
 - [Resume Brand Website Authority](https://www.subhajyoti.com/pages/case-studies/resume-brand-website-authority.html): Off-page and on-page SEO work that strengthened authority for a confidential custom CV and resume brand.
 - [Gangtok Business Profile Restoration](https://www.subhajyoti.com/pages/case-studies/gangtok-business-profile-restoration.html): Recovery of a suspended Google Business Profile and its reviews for a confidential cab rental business.
 - [Education Organic Admission Leads](https://www.subhajyoti.com/pages/case-studies/education-organic-admission-leads.html): Student-focused SEO strategy that generated organic admission leads for a confidential education brand.
+- [Siliguri Travel Organic Leads](https://www.subhajyoti.com/pages/case-studies/siliguri-travel-organic-leads.html): Full-funnel local and organic SEO work that generated calls, website enquiries and qualified bookings for a confidential travel agency.
 
 ## Articles
 
@@ -29,4 +30,3 @@ This website documents Subhajyoti Karmakar's career history, practical SEO capab
 - [Privacy Policy](https://www.subhajyoti.com/pages/privacy-policy.html): Information about data received through the portfolio website and how it is handled.
 - [Terms and Conditions](https://www.subhajyoti.com/pages/terms-and-conditions.html): Conditions governing use of the portfolio website and its professional information.
 - [XML Sitemap](https://www.subhajyoti.com/sitemap.xml): Machine-readable index of public website URLs.
-
