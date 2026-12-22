@@ -1,0 +1,48 @@
+import {
+  seo,
+  navLink,
+  socialLink,
+  cta,
+  metric,
+  faqItem,
+  imageWithAlt,
+  portableText,
+  contentCard,
+  timelineItem,
+  processStep,
+  certificateItem,
+  performanceItem,
+} from './objects'
+import {
+  siteSettings,
+  homePage,
+  aboutPage,
+  contactPage,
+  legalPage,
+  caseStudy,
+  blogPost,
+} from './documents'
+
+export const schemaTypes = [
+  seo,
+  navLink,
+  socialLink,
+  cta,
+  metric,
+  faqItem,
+  imageWithAlt,
+  portableText,
+  contentCard,
+  timelineItem,
+  processStep,
+  certificateItem,
+  performanceItem,
+  siteSettings,
+  homePage,
+  aboutPage,
+  contactPage,
+  legalPage,
+  caseStudy,
+  blogPost,
+]
+
