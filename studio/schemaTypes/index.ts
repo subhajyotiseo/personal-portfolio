@@ -12,6 +12,7 @@ import {
   processStep,
   certificateItem,
   performanceItem,
+  redirectItem,
 } from './objects'
 import {
   siteSettings,
@@ -21,6 +22,9 @@ import {
   legalPage,
   caseStudy,
   blogPost,
+  appearanceSettings,
+  seoSettings,
+  redirectRule,
 } from './documents'
 
 export const schemaTypes = [
@@ -37,12 +41,16 @@ export const schemaTypes = [
   processStep,
   certificateItem,
   performanceItem,
+  redirectItem,
   siteSettings,
+  appearanceSettings,
+  seoSettings,
   homePage,
   aboutPage,
   contactPage,
   legalPage,
   caseStudy,
   blogPost,
+  redirectRule,
 ]
 

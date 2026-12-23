@@ -3,6 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {structure, singletonTypes} from './structure'
+import {WebsiteDashboard} from './components/WebsiteDashboard'
 
 export default defineConfig({
   name: 'default',
@@ -10,8 +11,12 @@ export default defineConfig({
   projectId: '1ci818o9',
   dataset: 'production',
   plugins: [
-    structureTool({structure}),
+    structureTool({structure, title: 'Website Content'}),
     visionTool({defaultApiVersion: '2026-09-19'}),
+  ],
+  tools: (previous) => [
+    {name: 'dashboard', title: 'Dashboard', component: WebsiteDashboard},
+    ...previous,
   ],
   schema: {
     types: schemaTypes,

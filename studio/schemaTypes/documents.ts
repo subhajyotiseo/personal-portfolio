@@ -37,6 +37,83 @@ export const siteSettings = defineType({
   preview: {prepare: () => ({title: 'Site Settings, Header & Footer'})},
 })
 
+export const appearanceSettings = defineType({
+  name: 'appearanceSettings',
+  title: 'Appearance & Theme',
+  type: 'document',
+  groups: [
+    {name: 'colors', title: 'Colors', default: true},
+    {name: 'typography', title: 'Typography'},
+    {name: 'layout', title: 'Layout'},
+    {name: 'components', title: 'Buttons & Cards'},
+  ],
+  fields: [
+    defineField({name: 'navy', title: 'Primary navy', type: 'string', group: 'colors', initialValue: '#1A3E6F', description: 'Use a HEX color value.'}),
+    defineField({name: 'skyBlue', title: 'Accent blue', type: 'string', group: 'colors', initialValue: '#4A90D9'}),
+    defineField({name: 'background', title: 'Page background', type: 'string', group: 'colors', initialValue: '#F5F7FA'}),
+    defineField({name: 'charcoal', title: 'Body text', type: 'string', group: 'colors', initialValue: '#333333'}),
+    defineField({name: 'surface', title: 'Card background', type: 'string', group: 'colors', initialValue: '#FFFFFF'}),
+    defineField({name: 'headingFont', title: 'Heading font', type: 'string', group: 'typography', options: {list: ['Georgia', 'Inter', 'Arial', 'Times New Roman']}, initialValue: 'Georgia'}),
+    defineField({name: 'bodyFont', title: 'Body font', type: 'string', group: 'typography', options: {list: ['Inter', 'Arial', 'Georgia', 'system-ui']}, initialValue: 'Inter'}),
+    defineField({name: 'baseFontSize', title: 'Base font size', type: 'number', group: 'typography', initialValue: 16, validation: (r) => r.min(14).max(20)}),
+    defineField({name: 'contentWidth', title: 'Maximum content width', type: 'number', group: 'layout', initialValue: 1200, validation: (r) => r.min(960).max(1440)}),
+    defineField({name: 'sectionSpacing', title: 'Section spacing', type: 'string', group: 'layout', options: {list: ['compact', 'comfortable', 'spacious']}, initialValue: 'comfortable'}),
+    defineField({name: 'stickyHeader', title: 'Sticky navigation header', type: 'boolean', group: 'layout', initialValue: true}),
+    defineField({name: 'showAnnouncementBar', title: 'Show announcement bar', type: 'boolean', group: 'layout', initialValue: true}),
+    defineField({name: 'buttonRadius', title: 'Button corner radius', type: 'number', group: 'components', initialValue: 8, validation: (r) => r.min(0).max(40)}),
+    defineField({name: 'cardRadius', title: 'Card corner radius', type: 'number', group: 'components', initialValue: 16, validation: (r) => r.min(0).max(40)}),
+    defineField({name: 'cardShadow', title: 'Card shadow strength', type: 'string', group: 'components', options: {list: ['none', 'subtle', 'medium', 'strong']}, initialValue: 'subtle'}),
+    defineField({name: 'enableMotion', title: 'Enable subtle interface motion', type: 'boolean', group: 'components', initialValue: true}),
+  ],
+  preview: {prepare: () => ({title: 'Appearance & Theme'})},
+})
+
+export const seoSettings = defineType({
+  name: 'seoSettings',
+  title: 'Global SEO & Analytics',
+  type: 'document',
+  groups: [
+    {name: 'defaults', title: 'SEO defaults', default: true},
+    {name: 'identity', title: 'Person & Organization schema'},
+    {name: 'verification', title: 'Search verification'},
+    {name: 'analytics', title: 'Analytics & Tracking'},
+    {name: 'technical', title: 'Technical SEO'},
+  ],
+  fields: [
+    defineField({name: 'defaultSeo', title: 'Default SEO settings', type: 'seo', group: 'defaults'}),
+    defineField({name: 'siteTitleTemplate', title: 'Title template', type: 'string', group: 'defaults', initialValue: '%s | Subhajyoti Karmakar', description: 'Use %s where the page title should appear.'}),
+    defineField({name: 'personName', title: 'Person name', type: 'string', group: 'identity', initialValue: 'Subhajyoti Karmakar'}),
+    defineField({name: 'jobTitle', title: 'Professional title', type: 'string', group: 'identity'}),
+    defineField({name: 'schemaDescription', title: 'Schema description', type: 'text', rows: 4, group: 'identity'}),
+    defineField({name: 'profileImage', title: 'Profile image', type: 'imageWithAlt', group: 'identity'}),
+    defineField({name: 'sameAs', title: 'Social profile URLs for schema', type: 'array', group: 'identity', of: [{type: 'url'}]}),
+    defineField({name: 'googleVerification', title: 'Google verification code', type: 'string', group: 'verification'}),
+    defineField({name: 'bingVerification', title: 'Bing verification code', type: 'string', group: 'verification'}),
+    defineField({name: 'pinterestVerification', title: 'Pinterest verification code', type: 'string', group: 'verification'}),
+    defineField({name: 'gtmContainerId', title: 'Google Tag Manager container ID', type: 'string', group: 'analytics', initialValue: 'GTM-P25HCW2P'}),
+    defineField({name: 'ga4MeasurementId', title: 'GA4 Measurement ID', type: 'string', group: 'analytics', initialValue: 'G-FYSQWPHZF3'}),
+    defineField({name: 'enableAnalytics', title: 'Enable analytics', type: 'boolean', group: 'analytics', initialValue: true}),
+    defineField({name: 'robotsText', title: 'robots.txt rules', type: 'text', rows: 10, group: 'technical'}),
+    defineField({name: 'generateSitemap', title: 'Generate XML sitemap', type: 'boolean', group: 'technical', initialValue: true}),
+    defineField({name: 'generateLlmsTxt', title: 'Generate llms.txt', type: 'boolean', group: 'technical', initialValue: true}),
+    defineField({name: 'defaultSchemaType', title: 'Default page schema', type: 'string', group: 'technical', options: {list: ['WebPage', 'ProfilePage', 'Person']}, initialValue: 'ProfilePage'}),
+  ],
+  preview: {prepare: () => ({title: 'Global SEO & Analytics'})},
+})
+
+export const redirectRule = defineType({
+  name: 'redirectRule',
+  title: 'URL Redirect',
+  type: 'document',
+  fields: [
+    defineField({name: 'title', title: 'Internal label', type: 'string', validation: (r) => r.required()}),
+    defineField({name: 'redirect', title: 'Redirect rule', type: 'redirectItem'}),
+    defineField({name: 'enabled', title: 'Enabled', type: 'boolean', initialValue: true}),
+    defineField({name: 'notes', title: 'Notes', type: 'text', rows: 3}),
+  ],
+  preview: {select: {title: 'title', subtitle: 'redirect.from'}},
+})
+
 export const homePage = defineType({
   name: 'homePage',
   title: 'Homepage',

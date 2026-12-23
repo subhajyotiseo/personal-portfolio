@@ -1,16 +1,44 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {SeoInput} from '../components/SeoInput'
 
 export const seo = defineType({
   name: 'seo',
   title: 'SEO Settings',
   type: 'object',
-  fields: [
-    defineField({name: 'metaTitle', title: 'Meta title', type: 'string', validation: (r) => r.max(60)}),
-    defineField({name: 'metaDescription', title: 'Meta description', type: 'text', rows: 3, validation: (r) => r.max(160)}),
-    defineField({name: 'canonicalUrl', title: 'Canonical URL', type: 'url'}),
-    defineField({name: 'openGraphImage', title: 'Social sharing image', type: 'image', options: {hotspot: true}}),
-    defineField({name: 'noIndex', title: 'Hide from search engines', type: 'boolean', initialValue: false}),
+  components: {input: SeoInput},
+  groups: [
+    {name: 'search', title: 'Search appearance', default: true},
+    {name: 'social', title: 'Social sharing'},
+    {name: 'technical', title: 'Advanced & robots'},
   ],
+  fields: [
+    defineField({name: 'focusKeyword', title: 'Focus keyword', type: 'string', group: 'search', description: 'The main search phrase this page targets.'}),
+    defineField({name: 'additionalKeywords', title: 'Related keywords', type: 'array', group: 'search', of: [{type: 'string'}], options: {layout: 'tags'}}),
+    defineField({name: 'metaTitle', title: 'SEO title', type: 'string', group: 'search', description: 'Recommended: 50–60 characters.', validation: (r) => r.required().max(60).warning('Keep the SEO title within 60 characters.')}),
+    defineField({name: 'metaDescription', title: 'Meta description', type: 'text', rows: 3, group: 'search', description: 'Recommended: 140–160 characters.', validation: (r) => r.required().max(160).warning('Keep the meta description within 160 characters.')}),
+    defineField({name: 'canonicalUrl', title: 'Canonical URL', type: 'url', group: 'technical'}),
+    defineField({name: 'openGraphTitle', title: 'Facebook/LinkedIn title', type: 'string', group: 'social', validation: (r) => r.max(65)}),
+    defineField({name: 'openGraphDescription', title: 'Facebook/LinkedIn description', type: 'text', rows: 3, group: 'social', validation: (r) => r.max(200)}),
+    defineField({name: 'openGraphImage', title: 'Social sharing image', type: 'imageWithAlt', group: 'social'}),
+    defineField({name: 'twitterCard', title: 'X/Twitter card style', type: 'string', group: 'social', options: {list: [{title: 'Large image', value: 'summary_large_image'}, {title: 'Small image', value: 'summary'}]}, initialValue: 'summary_large_image'}),
+    defineField({name: 'noIndex', title: 'Prevent search indexing', type: 'boolean', group: 'technical', initialValue: false}),
+    defineField({name: 'noFollow', title: 'Prevent following page links', type: 'boolean', group: 'technical', initialValue: false}),
+    defineField({name: 'excludeFromSitemap', title: 'Exclude from XML sitemap', type: 'boolean', group: 'technical', initialValue: false}),
+    defineField({name: 'schemaType', title: 'Primary schema type', type: 'string', group: 'technical', options: {list: ['WebPage', 'AboutPage', 'ContactPage', 'Article', 'BlogPosting', 'ProfilePage']}}),
+    defineField({name: 'customSchemaJson', title: 'Additional JSON-LD', type: 'text', rows: 8, group: 'technical', description: 'Advanced: paste valid JSON-LD only when required.'}),
+  ],
+})
+
+export const redirectItem = defineType({
+  name: 'redirectItem',
+  title: 'Redirect',
+  type: 'object',
+  fields: [
+    defineField({name: 'from', title: 'Old path', type: 'string', description: 'Example: /old-page', validation: (r) => r.required()}),
+    defineField({name: 'to', title: 'New destination', type: 'string', description: 'Example: /pages/about.html', validation: (r) => r.required()}),
+    defineField({name: 'statusCode', title: 'Redirect type', type: 'number', options: {list: [{title: '301 — Permanent', value: 301}, {title: '302 — Temporary', value: 302}, {title: '307 — Temporary', value: 307}, {title: '308 — Permanent', value: 308}]}, initialValue: 301}),
+  ],
+  preview: {select: {title: 'from', subtitle: 'to'}},
 })
 
 export const navLink = defineType({
