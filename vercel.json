@@ -1,10 +1,449 @@
 {
   "redirects": [
-    {"source": "/tools/google-business-profile-description-generator", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
-    {"source": "/tools/google-business-profile-description-generator/", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
-    {"source": "/tools/google-business-profile-description-generator/index.html", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
-    {"source": "/tools/g-b-p-description-generator", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
-    {"source": "/tools/g-b-p-description-generator/", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
-    {"source": "/tools/g-b-p-description-generator/index.html", "destination": "/tools/gbp-description-generator/", "statusCode": 301}
+    {
+      "source": "/tools/google-business-profile-description-generator",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/google-business-profile-description-generator/",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/google-business-profile-description-generator/index.html",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/g-b-p-description-generator",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/g-b-p-description-generator/",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/g-b-p-description-generator/index.html",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/blog/technical-seo-priorities.html",
+      "destination": "/blog/technical-seo-priorities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/blog.html",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/course-website-organic-leads.html",
+      "destination": "/case-studies/course-website-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/education-organic-admission-leads.html",
+      "destination": "/case-studies/education-organic-admission-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/education-organic-growth.html",
+      "destination": "/case-studies/education-organic-growth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/gangtok-business-profile-restoration.html",
+      "destination": "/case-studies/gangtok-business-profile-restoration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/resume-brand-website-authority.html",
+      "destination": "/case-studies/resume-brand-website-authority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/siliguri-travel-organic-leads.html",
+      "destination": "/case-studies/siliguri-travel-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies.html",
+      "destination": "/case-studies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/contact.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/terms-and-conditions.html",
+      "destination": "/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gbp-description-generator/index.html",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llms-txt-generator/index.html",
+      "destination": "/tools/llms-txt-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/about/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/technical-seo-priorities",
+      "destination": "/blog/technical-seo-priorities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/technical-seo-priorities/index.html",
+      "destination": "/blog/technical-seo-priorities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/blog/technical-seo-priorities",
+      "destination": "/blog/technical-seo-priorities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/blog/technical-seo-priorities/",
+      "destination": "/blog/technical-seo-priorities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/technical-seo-priorities.html",
+      "destination": "/blog/technical-seo-priorities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/blog",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/blog/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/course-website-organic-leads",
+      "destination": "/case-studies/course-website-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/course-website-organic-leads/index.html",
+      "destination": "/case-studies/course-website-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/course-website-organic-leads",
+      "destination": "/case-studies/course-website-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/course-website-organic-leads/",
+      "destination": "/case-studies/course-website-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/course-website-organic-leads.html",
+      "destination": "/case-studies/course-website-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/education-organic-admission-leads",
+      "destination": "/case-studies/education-organic-admission-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/education-organic-admission-leads/index.html",
+      "destination": "/case-studies/education-organic-admission-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/education-organic-admission-leads",
+      "destination": "/case-studies/education-organic-admission-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/education-organic-admission-leads/",
+      "destination": "/case-studies/education-organic-admission-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/education-organic-admission-leads.html",
+      "destination": "/case-studies/education-organic-admission-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/education-organic-growth",
+      "destination": "/case-studies/education-organic-growth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/education-organic-growth/index.html",
+      "destination": "/case-studies/education-organic-growth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/education-organic-growth",
+      "destination": "/case-studies/education-organic-growth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/education-organic-growth/",
+      "destination": "/case-studies/education-organic-growth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/education-organic-growth.html",
+      "destination": "/case-studies/education-organic-growth/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/gangtok-business-profile-restoration",
+      "destination": "/case-studies/gangtok-business-profile-restoration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/gangtok-business-profile-restoration/index.html",
+      "destination": "/case-studies/gangtok-business-profile-restoration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/gangtok-business-profile-restoration",
+      "destination": "/case-studies/gangtok-business-profile-restoration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/gangtok-business-profile-restoration/",
+      "destination": "/case-studies/gangtok-business-profile-restoration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/gangtok-business-profile-restoration.html",
+      "destination": "/case-studies/gangtok-business-profile-restoration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/resume-brand-website-authority",
+      "destination": "/case-studies/resume-brand-website-authority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/resume-brand-website-authority/index.html",
+      "destination": "/case-studies/resume-brand-website-authority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/resume-brand-website-authority",
+      "destination": "/case-studies/resume-brand-website-authority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/resume-brand-website-authority/",
+      "destination": "/case-studies/resume-brand-website-authority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/resume-brand-website-authority.html",
+      "destination": "/case-studies/resume-brand-website-authority/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/siliguri-travel-organic-leads",
+      "destination": "/case-studies/siliguri-travel-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/siliguri-travel-organic-leads/index.html",
+      "destination": "/case-studies/siliguri-travel-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/siliguri-travel-organic-leads",
+      "destination": "/case-studies/siliguri-travel-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/siliguri-travel-organic-leads/",
+      "destination": "/case-studies/siliguri-travel-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/siliguri-travel-organic-leads.html",
+      "destination": "/case-studies/siliguri-travel-organic-leads/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/case-studies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/index.html",
+      "destination": "/case-studies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies",
+      "destination": "/case-studies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/case-studies/",
+      "destination": "/case-studies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies.html",
+      "destination": "/case-studies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/contact/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/index.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/privacy-policy",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/privacy-policy/",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions/index.html",
+      "destination": "/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/terms-and-conditions",
+      "destination": "/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pages/terms-and-conditions/",
+      "destination": "/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions.html",
+      "destination": "/terms-and-conditions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/gbp-description-generator",
+      "destination": "/tools/gbp-description-generator/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools/llms-txt-generator",
+      "destination": "/tools/llms-txt-generator/",
+      "statusCode": 301
+    }
   ]
 }
