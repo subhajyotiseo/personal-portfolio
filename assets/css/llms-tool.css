@@ -1,0 +1,3 @@
+.llms-tool #llms-result { font-family: Consolas, monospace; font-size: .85rem; line-height: 1.65; }
+.llms-tool #llms-status, .llms-tool #llms-count { font-size: .85rem; color: var(--muted); }
+.llms-tool .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }

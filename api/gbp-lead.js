@@ -13,7 +13,9 @@ module.exports = async function handler(req, res) {
     const lead = {name:clean('name',100), business:clean('business',100), email:clean('email',150), phone:clean('phone',35), url:clean('url',500), support:clean('support',100), consent:true};
     if (!lead.name || !lead.business || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email) || !supportOptions.includes(lead.support)) return res.status(400).json({ok:false});
     if (lead.url && !/^https?:\/\//i.test(lead.url)) return res.status(400).json({ok:false});
-    const response = await fetch(RECEIVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...lead,secret}),signal:AbortSignal.timeout(25000)});
+    const source = data.source === 'LLMs.txt Generator' ? 'LLMs.txt Generator' : 'GBP Description Generator';
+    if (source === 'LLMs.txt Generator') lead.support = `LLMs.txt Generator — ${lead.support}`;
+    const response = await fetch(RECEIVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...lead,source,secret}),signal:AbortSignal.timeout(25000)});
     const result = await response.json();
     if (!response.ok || result.ok !== true) return res.status(502).json({ok:false});
     return res.status(200).json({ok:true});

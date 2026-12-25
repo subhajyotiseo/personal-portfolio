@@ -25,6 +25,11 @@ This website documents Subhajyoti Karmakar's career history, practical SEO capab
 - [SEO Blog](https://www.subhajyoti.com/pages/blog.html): Index of practical SEO articles and planned topics.
 - [How to Prioritize Technical SEO Fixes by Business Impact](https://www.subhajyoti.com/pages/blog/technical-seo-priorities.html): A framework for prioritizing technical SEO work by urgency, reach, effort, and business value.
 
+## Free SEO Tools
+
+- [GBP Description Generator](https://www.subhajyoti.com/tools/gbp-description-generator/): Quick and AI-assisted business description creation.
+- [LLMs.txt Generator](https://www.subhajyoti.com/tools/llms-txt-generator/): Create and download a curated Markdown website guide.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/pages/privacy-policy.html): Information about data received through the portfolio website and how it is handled.
