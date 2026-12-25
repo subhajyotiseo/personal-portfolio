@@ -28,5 +28,5 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ok:false,reason:'invalid_output'});
     }
     return res.status(200).json({ok:true,description,mode:'ai'});
-  } catch (error) { console.error('Gemini request failed',error.name); return res.status(502).json({ok:false,reason:'request_failed'}); }
+  } catch (error) { console.error('Gemini request failed',error.name, error.cause?.code || error.code || 'unknown', String(error.message || '').slice(0,100)); return res.status(502).json({ok:false,reason:'request_failed'}); }
 };
