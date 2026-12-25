@@ -1,7 +1,10 @@
 {
   "redirects": [
-    {"source": "/tools/google-business-profile-description-generator", "destination": "/tools/g-b-p-description-generator/", "statusCode": 301},
-    {"source": "/tools/google-business-profile-description-generator/", "destination": "/tools/g-b-p-description-generator/", "statusCode": 301},
-    {"source": "/tools/google-business-profile-description-generator/index.html", "destination": "/tools/g-b-p-description-generator/", "statusCode": 301}
+    {"source": "/tools/google-business-profile-description-generator", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
+    {"source": "/tools/google-business-profile-description-generator/", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
+    {"source": "/tools/google-business-profile-description-generator/index.html", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
+    {"source": "/tools/g-b-p-description-generator", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
+    {"source": "/tools/g-b-p-description-generator/", "destination": "/tools/gbp-description-generator/", "statusCode": 301},
+    {"source": "/tools/g-b-p-description-generator/index.html", "destination": "/tools/gbp-description-generator/", "statusCode": 301}
   ]
 }
