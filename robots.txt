@@ -1,28 +1,45 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /tmp/
+Disallow: /studio/
+Disallow: /scripts/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /tmp/
+Disallow: /studio/
+Disallow: /scripts/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /tmp/
+Disallow: /studio/
+Disallow: /scripts/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /tmp/
+Disallow: /studio/
+Disallow: /scripts/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /tmp/
+Disallow: /studio/
+Disallow: /scripts/
 
 User-agent: CCBot
 Allow: /
 Disallow: /api/
+Disallow: /tmp/
+Disallow: /studio/
+Disallow: /scripts/
 
 Sitemap: https://www.subhajyoti.com/sitemap.xml
 
-# AI usage policies: https://www.subhajyoti.com/llms.txt
-
+# Optional AI-readable website guide: https://www.subhajyoti.com/llms.txt

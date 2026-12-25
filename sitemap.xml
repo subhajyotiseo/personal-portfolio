@@ -58,6 +58,10 @@
   </url>
   <url>
     <loc>https://www.subhajyoti.com/tools/gbp-description-generator/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
-  <url><loc>https://www.subhajyoti.com/tools/llms-txt-generator/</loc></url>
+  <url>
+    <loc>https://www.subhajyoti.com/tools/llms-txt-generator/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
 </urlset>

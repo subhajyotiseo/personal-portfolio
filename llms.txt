@@ -4,6 +4,8 @@
 
 This website documents Subhajyoti Karmakar's career history, practical SEO capabilities, selected certifications, writing, and results from projects across education, travel, hospitality, local services, and professional services. Client names are withheld where confidentiality applies. Performance figures should be interpreted in the context provided by each case study and are not guarantees of future results.
 
+Base URL: https://www.subhajyoti.com/
+
 ## Profile
 
 - [Homepage](https://www.subhajyoti.com/): Overview of experience, skills, career journey, tools, certificates, selected results, and contact information.
