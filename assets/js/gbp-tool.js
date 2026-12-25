@@ -17,15 +17,25 @@ function clean(value) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  const { business, category, location, services, details } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
+  const { business, category, location, services, details, audience, years, keywords } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
   if (![business, category, location, services].every(Boolean)) { status.textContent = 'Please enter valid business details.'; return; }
+  const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+  const categoryLabel = category.replace(/^(?:a|an|the)\s+/i,'');
+  const article = /^[aeiou]/i.test(categoryLabel) ? 'an' : 'a';
+  const serviceList = services.replace(/\s*;\s*/g, ', ').replace(/^(?:we (?:offer|provide)|our services include)\s+/i,'');
+  const place = location.replace(/^(?:in|serving|based in)\s+/i,'');
   const openings = {
-    professional: [`${business} is a ${category} serving ${location}.`, `${business} provides ${category} services in ${location}.`],
-    friendly: [`Welcome to ${business}, a ${category} serving ${location}.`, `At ${business}, we serve customers in ${location} as a ${category}.`],
-    concise: [`${business} | ${category} in ${location}.`, `${business} serves ${location} as a ${category}.`]
+    professional: [`${business} is ${article} ${categoryLabel} serving ${place}. Our services include ${serviceList}.`, `${business}, ${article} ${categoryLabel} serving ${place}, provides ${serviceList}.`],
+    friendly: [`At ${business}, we offer ${serviceList} in ${place}.`, `${business} is ${article} ${categoryLabel} serving ${place}, offering ${serviceList}.`],
+    concise: [`${business} is ${article} ${categoryLabel} in ${place} offering ${serviceList}.`, `${business} offers ${serviceList} in ${place}.`]
   };
-  const sentences = [openings[data.tone][variant++ % 2], `We offer ${services}.`];
-  if (details) sentences.push(`${details.charAt(0).toUpperCase()}${details.slice(1)}.`);
+  const sentences = [openings[data.tone][variant++ % 2]];
+  if (audience) sentences.push(`We serve ${audience.replace(/^(?:we serve|for)\s+/i,'')}.`);
+  if (/^\d{1,3}$/.test(years) && Number(years)>=1 && Number(years)<=200) sentences.push(`We have been in business for ${Number(years)} ${Number(years)===1?'year':'years'}.`);
+  if (details) {
+    const detail = details.replace(/^(?:we offer|we provide|our services include)\s+/i,'');
+    sentences.push(/^(?:we|our|the|each|customers|all|every)\b/i.test(detail) ? `${cap(detail)}.` : `Additional business details include ${detail}.`);
+  }
   result.value = '';
   for (const sentence of sentences) {
     const candidate = [result.value, sentence].filter(Boolean).join(' ');
@@ -39,7 +49,7 @@ form.addEventListener('submit', async (event) => {
     buttons.forEach(button => button.disabled = true);
     status.textContent = 'Creating your AI description…';
     try {
-      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,tone:data.tone})});
+      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,audience,years,keywords,tone:data.tone})});
       const outcome = await response.json();
       if (!response.ok || !outcome.ok || typeof outcome.description !== 'string' || outcome.description.length > 750) throw new Error('AI unavailable');
       result.value = outcome.description;
