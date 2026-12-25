@@ -7,7 +7,7 @@ let variant = 0;
 
 function updateCount() {
   counter.textContent = `${result.value.length} / 750 characters`;
-  copy.disabled = !result.value.trim();
+  copy.disabled = result.value.length < 650 || result.value.length > 750;
 }
 
 function clean(value) {
@@ -17,7 +17,7 @@ function clean(value) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  const { business, category, location, services, details, audience, years, keywords } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
+  const { business, category, location, services, details, audience, years, keywords, facts } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
   if (![business, category, location, services].every(Boolean)) { status.textContent = 'Please enter valid business details.'; return; }
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
   const categoryLabel = category.replace(/^(?:a|an|the)\s+/i,'');
@@ -36,26 +36,32 @@ form.addEventListener('submit', async (event) => {
     const detail = details.replace(/^(?:we offer|we provide|our services include)\s+/i,'');
     sentences.push(/^(?:we|our|the|each|customers|all|every)\b/i.test(detail) ? `${cap(detail)}.` : `Additional business details include ${detail}.`);
   }
-  result.value = '';
-  for (const sentence of sentences) {
-    const candidate = [result.value, sentence].filter(Boolean).join(' ');
-    if (candidate.length <= 750) result.value = candidate;
+  if (facts) sentences.push(...facts.split(/(?<=[.!?])\s+|\n+/).filter(Boolean).map(s => /[.!?]$/.test(s) ? cap(s) : `${cap(s)}.`));
+  // Find a complete-sentence combination within the GBP limit, prioritizing the opening.
+  const candidates = new Map([[sentences[0].length, sentences[0]]]);
+  for (const sentence of sentences.slice(1)) {
+    for (const draft of [...candidates.values()]) {
+      const next = `${draft} ${sentence}`;
+      if (next.length <= 750 && !candidates.has(next.length)) candidates.set(next.length,next);
+    }
   }
+  const quick = [...candidates.values()].filter(s=>s.length>=650 && s.length<=750).sort((a,b)=>b.length-a.length)[0] || '';
+  result.value = quick;
   const badge = document.querySelector('#generation-mode');
   badge.textContent = 'Quick mode';
-  status.textContent = 'Draft generated. Review for accuracy and Google’s guidelines.';
+  status.textContent = quick ? 'Draft generated. Review for accuracy and Google’s guidelines.' : 'Please add more detailed business facts in complete sentences to create a 650–750 character description.';
   if (event.submitter?.value === 'ai') {
     const buttons = [...form.querySelectorAll('button[type="submit"]')];
     buttons.forEach(button => button.disabled = true);
     status.textContent = 'Creating your AI description…';
     try {
-      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,audience,years,keywords,tone:data.tone})});
+      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,audience,years,keywords,facts,tone:data.tone})});
       const outcome = await response.json();
-      if (!response.ok || !outcome.ok || typeof outcome.description !== 'string' || outcome.description.length > 750) throw new Error('AI unavailable');
+      if (!response.ok || !outcome.ok || typeof outcome.description !== 'string' || outcome.description.length < 650 || outcome.description.length > 750) throw new Error('AI unavailable');
       result.value = outcome.description;
       badge.textContent = 'Gemini AI';
       status.textContent = 'AI draft generated. Review for accuracy before publishing.';
-    } catch { status.textContent = 'AI is temporarily unavailable. A free quick-mode draft is ready instead.'; }
+    } catch { status.textContent = quick ? 'AI could not produce a valid draft. A 650–750 character quick-mode draft is ready instead.' : 'No valid 650–750 character draft yet. Add more specific business facts and try again.'; }
     finally { buttons.forEach(button => button.disabled = false); }
   }
   const leadBusiness = document.querySelector('#gbp-lead-form [name="business"]');
