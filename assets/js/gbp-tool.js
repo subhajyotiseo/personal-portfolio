@@ -17,7 +17,7 @@ function clean(value) {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  const { business, category, location, services, details, audience, years, keywords, facts } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
+  const { business, category, location, services, details = '', audience = '', years = '', keywords = '', facts = '' } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
   if (![business, category, location, services].every(Boolean)) { status.textContent = 'Please enter valid business details.'; return; }
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
   const categoryLabel = category.replace(/^(?:a|an|the)\s+/i,'');
@@ -45,23 +45,26 @@ form.addEventListener('submit', async (event) => {
       if (next.length <= 750 && !candidates.has(next.length)) candidates.set(next.length,next);
     }
   }
-  const quick = [...candidates.values()].filter(s=>s.length>=650 && s.length<=750).sort((a,b)=>b.length-a.length)[0] || '';
-  result.value = quick;
+  const longest = [...candidates.values()].filter(s=>s.length<=750).sort((a,b)=>b.length-a.length)[0] || '';
+  const quick = longest.length >= 650 ? longest : '';
+  result.value = longest;
   const badge = document.querySelector('#generation-mode');
-  badge.textContent = 'Quick mode';
-  status.textContent = quick ? 'Draft generated. Review for accuracy and Google’s guidelines.' : 'Please add more detailed business facts in complete sentences to create a 650–750 character description.';
+  badge.textContent = quick ? 'Quick mode' : 'Incomplete draft';
+  status.textContent = quick ? 'Draft generated. Review for accuracy and Google’s guidelines.' : `Your draft has ${longest.length} characters. Add at least ${650-longest.length} more characters of meaningful business details, or edit the draft directly. Copy becomes available at 650 characters.`;
+  updateCount();
+  const initialStatus = status.textContent;
   if (event.submitter?.value === 'ai') {
     const buttons = [...form.querySelectorAll('button[type="submit"]')];
     buttons.forEach(button => button.disabled = true);
     status.textContent = 'Creating your AI description…';
     try {
-      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,audience,years,keywords,facts,tone:data.tone})});
+      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,audience,years,keywords,facts,tone:data.tone}),signal:AbortSignal.timeout(30000)});
       const outcome = await response.json();
       if (!response.ok || !outcome.ok || typeof outcome.description !== 'string' || outcome.description.length < 650 || outcome.description.length > 750) throw new Error('AI unavailable');
       result.value = outcome.description;
       badge.textContent = 'Gemini AI';
       status.textContent = 'AI draft generated. Review for accuracy before publishing.';
-    } catch { status.textContent = quick ? 'AI could not produce a valid draft. A 650–750 character quick-mode draft is ready instead.' : 'No valid 650–750 character draft yet. Add more specific business facts and try again.'; }
+    } catch { status.textContent = quick ? 'AI could not produce a valid draft. A 650–750 character quick-mode draft is ready instead.' : `AI could not complete a valid description. ${initialStatus}`; }
     finally { buttons.forEach(button => button.disabled = false); }
   }
   const leadBusiness = document.querySelector('#gbp-lead-form [name="business"]');
