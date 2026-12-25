@@ -1,21 +1,27 @@
-const https = require('node:https');
-const dns = require('node:dns').promises;
-const {website} = require('../assets/js/llms-core');
-// Resolve and pin a public IPv4 address for each request; never follow redirects.
-function publicIp(ip) { const [a,b,c]=ip.split('.').map(Number); return a>0&&a<224&&a!==10&&a!==127&&a!==169&&!(a===172&&b>=16&&b<=31)&&!(a===192&&(b===168||b===0||b===88))&&!(a===100&&b>=64&&b<=127)&&!(a===198&&(b===18||b===19||b===51&&c===100))&&!(a===203&&b===0&&c===113); }
-async function read(url) {
-  if(url.protocol!=='https:'||url.port||url.username||url.password) throw Error('HTTPS only');
-  const addresses=await dns.resolve4(url.hostname); if(!addresses.length||addresses.some(ip=>!publicIp(ip)))throw Error('Blocked address');
-  return new Promise((resolve,reject)=>{
-    const req=https.get(url,{lookup:(_host,opts,cb)=>opts.all?cb(null,[{address:addresses[0],family:4}]):cb(null,addresses[0],4),headers:{'User-Agent':'Subhajyoti-Llms-Generator/1.0','Accept':'application/xml,text/xml,text/html','Accept-Encoding':'identity'}},res=>{
-      if(res.statusCode!==200){res.resume();reject(Error('Page not accessible'));return;} let size=0;const chunks=[];res.on('data',c=>{size+=c.length;if(size>1000000){req.destroy(Error('Too large'));return;}chunks.push(c);});res.on('end',()=>resolve(Buffer.concat(chunks).toString('utf8')));res.on('error',reject);
-    });const timer=setTimeout(()=>req.destroy(Error('Timeout')),5000);req.on('close',()=>clearTimeout(timer));req.on('error',reject);
-  });
+const https=require('node:https'),http=require('node:http'),dns=require('node:dns').promises,zlib=require('node:zlib');
+const {website}=require('../assets/js/llms-core');
+const MAX=500, MAX_FILES=32, MAX_BYTES=8*1024*1024;
+function publicIp(ip){const [a,b,c]=ip.split('.').map(Number);return a>0&&a<224&&a!==10&&a!==127&&a!==169&&!(a===172&&b>=16&&b<=31)&&!(a===192&&(b===168||b===0||b===88))&&!(a===100&&b>=64&&b<=127)&&!(a===198&&(b===18||b===19||b===51&&c===100))&&!(a===203&&b===0&&c===113);}
+const siteHost=u=>u.hostname.toLowerCase().replace(/^www\./,'');
+function allowed(u,base){return ['https:','http:'].includes(u.protocol)&&!u.port&&!u.username&&!u.password&&siteHost(u)===siteHost(base);}
+async function read(url,base,deadline,redirects=0){
+  if(!allowed(url,base)||redirects>5||Date.now()>=deadline)throw Error('Unsafe URL or timeout');
+  const addresses=await dns.resolve4(url.hostname);if(!addresses.length||addresses.some(ip=>!publicIp(ip)))throw Error('Private or unavailable host');
+  return new Promise((resolve,reject)=>{const transport=url.protocol==='https:'?https:http;const req=transport.get(url,{lookup:(_h,opts,cb)=>opts.all?cb(null,[{address:addresses[0],family:4}]):cb(null,addresses[0],4),headers:{'User-Agent':'Subhajyoti-Llms-Generator/2.0','Accept':'application/xml,text/xml,text/html,text/plain,*/*','Accept-Encoding':'gzip, deflate'}},res=>{
+    if([301,302,303,307,308].includes(res.statusCode)&&res.headers.location){res.resume();try{resolve(read(new URL(res.headers.location,url),base,deadline,redirects+1));}catch(e){reject(e);}return;}
+    if(res.statusCode!==200){res.resume();reject(Error(`HTTP ${res.statusCode}`));return;}let size=0;const chunks=[];res.on('data',c=>{size+=c.length;if(size>MAX_BYTES){req.destroy(Error('Sitemap too large'));return;}chunks.push(c);});res.on('end',()=>{try{let bytes=Buffer.concat(chunks);if(bytes[0]===31&&bytes[1]===139)bytes=zlib.gunzipSync(bytes,{maxOutputLength:MAX_BYTES});else if(res.headers['content-encoding']==='deflate')bytes=zlib.inflateSync(bytes,{maxOutputLength:MAX_BYTES});resolve({text:bytes.toString('utf8'),url});}catch(e){reject(e);}});res.on('error',reject);
+  });const timer=setTimeout(()=>req.destroy(Error('Request timed out')),Math.max(1,Math.min(6500,deadline-Date.now())));req.on('close',()=>clearTimeout(timer));req.on('error',reject);});
 }
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'");
-function locations(xml){return [...xml.matchAll(/<loc\b[^>]*>\s*([^<]+)\s*<\/loc>/gi)].map(m=>decode(m[1].trim()));}
-module.exports=async(req,res)=>{
-  res.setHeader('Cache-Control','no-store'); if(req.method!=='POST')return res.status(405).json({ok:false});
-  if(!['https://www.subhajyoti.com','https://subhajyoti.com'].includes(req.headers.origin))return res.status(403).json({ok:false});
-  try{const data=typeof req.body==='string'?JSON.parse(req.body):req.body;const base=website(String(data?.website||'').slice(0,500));const sitemap=new URL('/sitemap.xml',base.origin);const xml=await read(sitemap); if(!/<(?:urlset|sitemapindex)\b/i.test(xml))throw Error('Not sitemap');let urls=locations(xml);if(/<sitemapindex\b/i.test(xml)){const children=urls.map(x=>new URL(x)).filter(x=>x.origin===base.origin).slice(0,3);const results=await Promise.allSettled(children.map(read));urls=results.flatMap(r=>r.status==='fulfilled'?locations(r.value):[]);} const pages=[...new Set(urls.filter(x=>{try{return new URL(x).origin===base.origin;}catch{return false;}}))].slice(0,60);if(!pages.length)throw Error('No pages');let title='',description='';try{const html=await read(new URL('/',base.origin));title=decode(html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]||'').trim().slice(0,140);description=decode(html.match(/<meta\s+[^>]*name=["']description["'][^>]*content=["']([^"']*)/i)?.[1]||'').trim().slice(0,600);}catch{}return res.status(200).json({ok:true,pages,title,description});}catch{return res.status(422).json({ok:false});}
-};
+function locations(xml,kind){const re=kind==='index'?/<sitemap\b[^>]*>([\s\S]*?)<\/sitemap>/gi:/<url\b[^>]*>([\s\S]*?)<\/url>/gi;return [...xml.matchAll(re)].map(m=>m[1].match(/<loc\b[^>]*>\s*(?:<!\[CDATA\[([\s\S]*?)\]\]>|([^<]+))\s*<\/loc>/i)).filter(Boolean).map(m=>decode((m[1]||m[2]).trim()));}
+async function discover(base,fetchPage=read,deadline=Date.now()+23000){
+  const pages=new Set(),visited=new Set(),queue=[],errors=[];let valid=0,skipped=0,limited=false;
+  const enqueue=(raw,parent=base)=>{try{const u=new URL(raw,parent);u.hash='';if(allowed(u,base)&&!visited.has(u.href)&&!queue.some(x=>x.href===u.href))queue.push(u);else if(!allowed(u,base))skipped++;}catch{skipped++;}};
+  try{const {text}=await fetchPage(new URL('/robots.txt',base),base,deadline);for(const m of text.matchAll(/^\s*Sitemap:\s*(\S+)/gim))enqueue(m[1]);}catch{}
+  if(/\.xml(?:\.gz)?$/i.test(base.pathname))enqueue(base.href);
+  if(!queue.length){for(const p of ['/sitemap.xml','/sitemap_index.xml','/wp-sitemap.xml'])enqueue(new URL(p,base).href);}
+  while(queue.length&&visited.size<MAX_FILES&&pages.size<MAX&&Date.now()<deadline){const batch=queue.splice(0,Math.min(4,MAX_FILES-visited.size));for(const u of batch)visited.add(u.href);const results=await Promise.allSettled(batch.map(u=>fetchPage(u,base,deadline)));for(let i=0;i<results.length;i++){const r=results[i];if(r.status!=='fulfilled'){errors.push(`${batch[i].pathname}: ${r.reason?.message||'unavailable'}`);continue;}const {text,url}=r.value;if(/<sitemapindex\b/i.test(text)){valid++;for(const link of locations(text,'index'))enqueue(link,url);}else if(/<urlset\b/i.test(text)){valid++;for(const link of locations(text,'url')){try{const p=new URL(link,url);p.hash='';if(allowed(p,base)){if(pages.size>=MAX){limited=true;break;}pages.add(p.href);}else skipped++;}catch{skipped++;}}}else errors.push(`${url.pathname}: not an XML sitemap`);}}
+  return {pages:[...pages],filesChecked:visited.size,partial:limited||queue.length>0||errors.length>0,errors:errors.slice(0,4),skipped,valid};
+}
+module.exports=async(req,res)=>{res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).json({ok:false});if(!['https://www.subhajyoti.com','https://subhajyoti.com'].includes(req.headers.origin))return res.status(403).json({ok:false});try{const data=typeof req.body==='string'?JSON.parse(req.body):req.body;const base=website(String(data?.website||'').trim().slice(0,500));if(!allowed(base,base))return res.status(400).json({ok:false,message:'Enter a public website URL without credentials or custom ports.'});const deadline=Date.now()+23000;const result=await discover(base,read,deadline);if(!result.pages.length)return res.status(422).json({ok:false,message:result.errors.length?`No URLs found. ${result.errors.join('; ')}`:'No public sitemap URLs found. Check your website or enter the sitemap URL directly.'});let title='',description='';try{const {text}=await read(new URL('/',base),base,deadline);title=decode(text.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]||'').trim().slice(0,140);description=decode(text.match(/<meta\s+[^>]*name=["']description["'][^>]*content=["']([^"']*)/i)?.[1]||'').trim().slice(0,600);}catch{}return res.status(200).json({ok:true,...result,title,description});}catch{return res.status(422).json({ok:false,message:'Unable to access this public website. Check the URL or try its sitemap address.'});}};
+module.exports.discover=discover;module.exports.publicIp=publicIp;module.exports.allowed=allowed;

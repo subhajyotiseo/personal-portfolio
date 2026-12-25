@@ -7,7 +7,7 @@
   <link rel="canonical" href="https://www.subhajyoti.com/tools/llms-txt-generator/">
   <meta property="og:type" content="website"><meta property="og:title" content="Free LLMs.txt Generator"><meta property="og:description" content="Create, edit and download a curated website guide for AI systems."><meta property="og:url" content="https://www.subhajyoti.com/tools/llms-txt-generator/">
   <link rel="stylesheet" href="/assets/css/styles.css"><link rel="stylesheet" href="/assets/css/gbp-tool.css"><link rel="stylesheet" href="/assets/css/llms-tool.css">
-  <script src="/assets/js/llms-core.js" defer></script><script src="/assets/js/llms-tool.js" defer></script>
+  <script src="/assets/js/llms-core.js?v=2" defer></script><script src="/assets/js/llms-tool.js?v=2" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebPage","@id":"https://www.subhajyoti.com/tools/llms-txt-generator/#page","url":"https://www.subhajyoti.com/tools/llms-txt-generator/","name":"Free LLMs.txt Generator","mainEntity":{"@id":"https://www.subhajyoti.com/tools/llms-txt-generator/#app"},"breadcrumb":{"@id":"https://www.subhajyoti.com/tools/llms-txt-generator/#breadcrumb"}},
@@ -25,12 +25,13 @@
     <section class="tool-workspace" aria-label="LLMs.txt generator">
       <form class="tool-panel" id="llms-form"><h2>Website details</h2><p class="tool-muted">Import public sitemap URLs or enter the pages you want to include.</p>
         <label>Website URL<input name="website" required placeholder="https://example.com" maxlength="500"></label>
-        <button type="button" class="button button-small" id="import-sitemap">Import sitemap</button><p id="import-status" role="status" class="tool-muted">Imports up to 60 public page URLs.</p>
+        <button type="button" class="button button-small" id="import-sitemap">Import sitemap</button><p id="import-status" role="status" class="tool-muted">Automatically discovers sitemap files, including WordPress indexes. Imports up to 500 public page URLs.</p>
+        <section id="page-selector" hidden aria-label="Select imported pages"><h3>Select pages</h3><p id="selection-count" aria-live="polite"></p><div class="tool-actions"><button type="button" id="select-all" class="button button-small">Select all</button><button type="button" id="select-none" class="button button-small">Clear selection</button></div><label>Filter URLs<input id="page-filter" type="search" placeholder="Search imported URLs"></label><div id="page-list"></div></section>
         <label>Website name<input name="title" required maxlength="140" placeholder="Example Company"></label>
         <label>Website description<textarea name="description" required maxlength="600" rows="3" placeholder="What your website offers and who it serves"></textarea></label>
-        <label>Important pages<textarea name="pages" required rows="8" maxlength="30000" placeholder="/about | About us | Company information&#10;/services | Services | What we offer"></textarea></label>
+        <label>Important pages<textarea name="pages" required rows="8" maxlength="500000" placeholder="/about | About us | Company information&#10;/services | Services | What we offer"></textarea></label>
         <p class="tool-muted">One page per line: URL | Title | Optional description. Review imported pages before generating. Add Markdown URLs if those versions exist.</p>
-        <div class="tool-actions"><button class="button" type="submit" value="quick">Quick generator</button> <button class="button" type="submit" value="ai">Generate with AI</button></div><p class="tool-muted">AI sends the entered public website details to Gemini; do not enter confidential information.</p>
+        <div class="tool-actions"><button class="button" type="submit" value="quick">Quick generator</button> <button class="button" type="submit" value="ai">Generate with AI</button></div><p class="tool-muted">Both modes retain up to 500 selected links. AI can enhance notes for the first 60 pages per request; remaining links are retained. AI sends the entered public website details to Gemini; do not enter confidential information.</p>
       </form>
       <section class="tool-panel tool-output"><div class="tool-output-heading"><h2>Your llms.txt</h2><span class="tool-badge" id="llms-mode">Ready</span></div><p class="tool-muted">Review the editable Markdown before publishing.</p><label for="llms-result" class="sr-only">Generated llms.txt</label><textarea id="llms-result" rows="22" spellcheck="false" placeholder="# Website name"></textarea><div class="tool-output-heading"><span id="llms-count">0 characters</span><div><button class="button button-small" id="llms-copy" type="button" disabled>Copy</button> <button class="button button-small" id="llms-download" type="button" disabled>Download</button></div></div><p id="llms-status" role="status"></p><aside class="tool-note"><strong>Before publishing</strong><p>Check that links are relevant, public and accurate. Save your file at the website root as llms.txt.</p></aside></section>
     </section>

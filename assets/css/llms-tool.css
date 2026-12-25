@@ -1,3 +1,9 @@
 .llms-tool #llms-result { font-family: Consolas, monospace; font-size: .85rem; line-height: 1.65; }
 .llms-tool #llms-status, .llms-tool #llms-count { font-size: .85rem; color: var(--muted); }
 .llms-tool .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.llms-tool #page-selector { margin: 16px 0; padding: 14px; background: var(--blue-light); border-radius: 8px; }
+.llms-tool #page-selector h3 { font-size: 1rem; }
+.llms-tool #selection-count { font-size: .85rem; margin: 8px 0; }
+.llms-tool #page-list { max-height: 280px; overflow: auto; background: white; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+.llms-tool #page-list label { display: flex; gap: 8px; align-items: baseline; overflow-wrap: anywhere; font-weight: 400; margin: 6px 0; }
+.llms-tool #page-list input { width: auto; flex: none; }
