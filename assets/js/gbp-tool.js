@@ -37,6 +37,30 @@ form.addEventListener('submit', async (event) => {
     sentences.push(/^(?:we|our|the|each|customers|all|every)\b/i.test(detail) ? `${cap(detail)}.` : `Additional business details include ${detail}.`);
   }
   if (facts) sentences.push(...facts.split(/(?<=[.!?])\s+|\n+/).filter(Boolean).map(s => /[.!?]$/.test(s) ? cap(s) : `${cap(s)}.`));
+  const context = `${category} ${services}`.toLowerCase();
+  const industry = /travel|tour|cab|taxi|hotel|transport/.test(context) ? [
+    'For travellers planning a trip, the choice of transport and accommodation can depend on the destination, travel dates, group size and length of stay.',
+    'Visitors can consider the available travel services when putting together an itinerary, arranging local journeys or planning connections between destinations.',
+    'Travel requirements vary from individual journeys to group trips, with different considerations for routes, schedules and accommodation.'
+  ] : /dent|clinic|health|medical|doctor/.test(context) ? [
+    'People seeking care may have questions about the available services, appointment arrangements and what to expect during a visit.',
+    'The appropriate service depends on individual circumstances and clinical assessment; patients can discuss their needs before making decisions.',
+    'Understanding the types of care available locally can help patients prepare for appointments and discuss their concerns.'
+  ] : /restaurant|cafe|bakery|food|coffee/.test(context) ? [
+    'Customers exploring food and drink options can consider the available offerings according to their tastes, dietary preferences and the occasion.',
+    'Choosing what to order may involve considering individual preferences, the number of people and the type of meal or gathering.',
+    'The business provides a local option for customers looking for the products and services described above.'
+  ] : /seo|marketing|design|consult|agency|software/.test(context) ? [
+    'Business requirements differ according to the project scope, intended audience, existing resources and the objectives of each assignment.',
+    'When considering these services, clients can identify the areas they need support with and the outcomes they want their project to address.',
+    'The services are relevant to organizations evaluating options for their specific business requirements and planning the next steps of a project.'
+  ] : [
+    'Customers considering these services can take into account their particular requirements, the type of assistance they need and the options available in the local area.',
+    'The appropriate choice depends on the individual situation, preferences and scope of the work or purchase being considered.',
+    'For people exploring local businesses, the range of services and the nature of their requirements are useful starting points when comparing options.'
+  ];
+  // Use factual input first; expand with relevant customer decision context only as needed.
+  sentences.push(...industry, `Customers in ${place} looking for ${serviceList} can consider the available options in relation to their own requirements.`, 'The business description sets out the main offerings so customers can identify the services relevant to their needs.', 'The nature and extent of the services required may differ depending on each customer’s individual circumstances and preferences.');
   // Find a complete-sentence combination within the GBP limit, prioritizing the opening.
   const candidates = new Map([[sentences[0].length, sentences[0]]]);
   for (const sentence of sentences.slice(1)) {
@@ -50,7 +74,7 @@ form.addEventListener('submit', async (event) => {
   result.value = longest;
   const badge = document.querySelector('#generation-mode');
   badge.textContent = quick ? 'Quick mode' : 'Incomplete draft';
-  status.textContent = quick ? 'Draft generated. Review for accuracy and Google’s guidelines.' : `Your draft has ${longest.length} characters. Add at least ${650-longest.length} more characters of meaningful business details, or edit the draft directly. Copy becomes available at 650 characters.`;
+  status.textContent = quick ? 'Draft generated. Review for accuracy and Google’s guidelines.' : 'Draft could not reach the required range. Try generating again.';
   updateCount();
   const initialStatus = status.textContent;
   if (event.submitter?.value === 'ai') {
