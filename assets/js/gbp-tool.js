@@ -14,7 +14,7 @@ function clean(value) {
   return String(value || '').replace(/https?:\/\/\S+|www\.\S+|<[^>]*>/gi, '').replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '');
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   const { business, category, location, services, details } = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, clean(value)]));
@@ -31,7 +31,23 @@ form.addEventListener('submit', (event) => {
     const candidate = [result.value, sentence].filter(Boolean).join(' ');
     if (candidate.length <= 750) result.value = candidate;
   }
+  const badge = document.querySelector('#generation-mode');
+  badge.textContent = 'Quick mode';
   status.textContent = 'Draft generated. Review for accuracy and Google’s guidelines.';
+  if (event.submitter?.value === 'ai') {
+    const buttons = [...form.querySelectorAll('button[type="submit"]')];
+    buttons.forEach(button => button.disabled = true);
+    status.textContent = 'Creating your AI description…';
+    try {
+      const response = await fetch('/api/gbp-generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({business,category,location,services,details,tone:data.tone})});
+      const outcome = await response.json();
+      if (!response.ok || !outcome.ok || typeof outcome.description !== 'string' || outcome.description.length > 750) throw new Error('AI unavailable');
+      result.value = outcome.description;
+      badge.textContent = 'Gemini AI';
+      status.textContent = 'AI draft generated. Review for accuracy before publishing.';
+    } catch { status.textContent = 'AI is temporarily unavailable. A free quick-mode draft is ready instead.'; }
+    finally { buttons.forEach(button => button.disabled = false); }
+  }
   const leadBusiness = document.querySelector('#gbp-lead-form [name="business"]');
   if (!leadBusiness.value.trim()) leadBusiness.value = business;
   updateCount();
