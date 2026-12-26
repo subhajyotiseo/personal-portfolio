@@ -32,6 +32,8 @@ Base URL: https://www.subhajyoti.com/
 - [GBP Description Generator](https://www.subhajyoti.com/tools/gbp-description-generator/): Quick and AI-assisted business description creation.
 - [LLMs.txt Generator](https://www.subhajyoti.com/tools/llms-txt-generator/): Create and download a curated Markdown website guide.
 
+- [UTM Builder](https://www.subhajyoti.com/tools/utm-builder/): Generate campaign tracking URLs with UTM parameters.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free UTM Builder & Campaign URL Generator | Subhajyoti Karmakar</title>
+  <meta name="description" content="Build UTM tracking links for Google Analytics, email, social media and advertising campaigns. Free campaign URL builder with instant copy and no sign-up.">
+  <link rel="canonical" href="https://www.subhajyoti.com/tools/utm-builder/">
+  <meta property="og:type" content="website"><meta property="og:title" content="Free UTM Builder"><meta property="og:description" content="Generate campaign tracking URLs with custom UTM parameters."><meta property="og:url" content="https://www.subhajyoti.com/tools/utm-builder/">
+  <link rel="stylesheet" href="/assets/css/styles.css"><link rel="stylesheet" href="/assets/css/gbp-tool.css"><link rel="stylesheet" href="/assets/css/utm-tool.css">
+  <script src="/assets/js/utm-tool.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebPage","@id":"https://www.subhajyoti.com/tools/utm-builder/#page","url":"https://www.subhajyoti.com/tools/utm-builder/","name":"Free UTM Builder","mainEntity":{"@id":"https://www.subhajyoti.com/tools/utm-builder/#app"}},
+    {"@type":"WebApplication","@id":"https://www.subhajyoti.com/tools/utm-builder/#app","name":"UTM Builder","url":"https://www.subhajyoti.com/tools/utm-builder/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"INR"},"creator":{"@type":"Person","name":"Subhajyoti Karmakar","url":"https://www.subhajyoti.com/about/"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.subhajyoti.com/"},{"@type":"ListItem","position":2,"name":"UTM Builder","item":"https://www.subhajyoti.com/tools/utm-builder/"}]},
+    {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are UTM parameters?","acceptedAnswer":{"@type":"Answer","text":"UTM parameters are URL query parameters that help analytics systems identify campaign traffic sources, mediums and campaigns."}},{"@type":"Question","name":"Which UTM parameters should I use?","acceptedAnswer":{"@type":"Answer","text":"Use source, medium and campaign for consistent reporting. Term, content and campaign ID are optional."}},{"@type":"Question","name":"Should I use UTM links for internal navigation?","acceptedAnswer":{"@type":"Answer","text":"No. Use UTM links for inbound campaigns, not links within your own website."}},{"@type":"Question","name":"Is the UTM builder free?","acceptedAnswer":{"@type":"Answer","text":"Yes. URLs are generated in your browser, without an account or an AI API."}}]}
+  ]}
+  </script>
+</head>
+<body class="gbp-tool utm-tool">
+  <header class="tool-header"><div class="container"><a class="brand" href="/"><span class="brand-mark">SK</span> Subhajyoti.</a><a href="/tools/llms-txt-generator/">LLMs.txt Generator</a></div></header>
+  <main class="container">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Free SEO Tools / UTM Builder</nav>
+    <section class="tool-intro"><p class="eyebrow">FREE MARKETING ANALYTICS TOOL</p><h1>UTM <span>Builder</span></h1><p>Create campaign tracking URLs and understand where your visitors come from.</p><div class="tool-badges"><span>Free to use</span><span>No sign-up</span><span>Instant tracking links</span></div></section>
+    <section class="tool-workspace" aria-label="Campaign URL builder">
+      <form class="tool-panel" id="utm-form"><h2>Campaign details</h2><p class="tool-muted">Enter your destination and campaign tracking values.</p>
+        <label>Website URL *<input name="url" required maxlength="4000" placeholder="https://example.com/landing-page" inputmode="url"></label>
+        <div class="tool-fields"><label>Campaign source *<input name="source" required maxlength="200" placeholder="e.g. google"></label><label>Campaign medium *<input name="medium" required maxlength="200" placeholder="e.g. cpc"></label></div>
+        <label>Campaign name *<input name="campaign" required maxlength="200" placeholder="e.g. summer_launch"></label>
+        <div class="tool-fields"><label>Campaign term (optional)<input name="term" maxlength="200" placeholder="e.g. seo_services"></label><label>Campaign content (optional)<input name="content" maxlength="200" placeholder="e.g. banner_a"></label></div>
+        <label>Campaign ID (optional)<input name="id" maxlength="200" placeholder="e.g. campaign_01"></label>
+        <label class="utm-check"><input type="checkbox" name="normalize"> Convert campaign values to lowercase and replace spaces with underscores</label>
+        <div class="utm-actions"><button class="button" type="submit">Generate UTM link</button><button class="utm-secondary" type="reset">Reset</button></div>
+      </form>
+      <section class="tool-panel"><div class="tool-output-heading"><h2>Your tracking URL</h2><span class="tool-badge">Instant builder</span></div><p class="tool-muted">Existing non-UTM parameters and URL fragments are preserved.</p><label for="utm-result" class="sr-only">Generated tracking URL</label><textarea id="utm-result" rows="7" readonly placeholder="Your campaign URL will appear here…"></textarea><div class="utm-actions"><button id="utm-copy" class="button button-small" disabled>Copy URL</button></div><p id="utm-status" role="status" class="tool-muted"></p><div class="tool-note"><strong>Tracking tip</strong><p>Use consistent naming across campaigns. Never put personal information, passwords or customer identifiers in tracking URLs.</p></div><h3 class="utm-example-title">Example campaign</h3><p class="utm-example">Source: newsletter<br>Medium: email<br>Campaign: monthly_update</p><button type="button" id="utm-example" class="utm-secondary">Load example</button></section>
+    </section>
+    <section class="tool-guide"><h2>How to use the UTM builder</h2><ol><li>Enter the landing page URL.</li><li>Add the source, medium and campaign name.</li><li>Generate and copy the tracking link for your campaign.</li></ol><h2>Frequently asked questions</h2><details><summary>What are UTM parameters?</summary><p>UTM parameters are URL query parameters that help analytics systems identify campaign traffic sources, mediums and campaigns.</p></details><details><summary>Which UTM parameters should I use?</summary><p>Use source, medium and campaign for consistent reporting. Term, content and campaign ID are optional.</p></details><details><summary>Should I use UTM links for internal navigation?</summary><p>No. Use UTM links for inbound campaigns, not links within your own website.</p></details><details><summary>Is the UTM builder free?</summary><p>Yes. URLs are generated in your browser, without an account or an AI API.</p></details><p class="tool-author">Built by <a href="/about/">Subhajyoti Karmakar</a> · SEO Professional</p><p><a href="/contact/">Need help with campaign tracking or analytics? Get in touch.</a></p></section>
+  </main><footer class="tool-footer"><div class="container"><a href="/">Subhajyoti Karmakar</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms & Conditions</a></div></footer>
+</body></html>
