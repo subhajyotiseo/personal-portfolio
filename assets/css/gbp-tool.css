@@ -1,4 +1,9 @@
 .gbp-tool { background: #f5f7fa; }
+.gbp-tool .site-header { position: relative; top: auto; width: 100%; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: #fff; backdrop-filter: none; }
+.gbp-tool .site-header.scrolled { box-shadow: none; }
+.gbp-tool .site-header .nav-wrap { min-height: 76px; padding-inline: 0; }
+.gbp-tool .site-header .primary-nav { min-width: 0; }
+@media (max-width: 980px) { .gbp-tool .site-header .primary-nav:not(.open) { visibility: hidden; } .gbp-tool .site-header .primary-nav.open { visibility: visible; } }
 .tool-header { background: #fff; border-bottom: 1px solid var(--line); }
 .tool-header .container, .tool-output-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tool-header .container { min-height: 76px; }
