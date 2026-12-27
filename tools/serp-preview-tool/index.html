@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free SERP Preview Tool | Google Title & Meta Description Simulator</title>
+  <meta name="description" content="Preview Google search snippets on desktop and mobile. Check SEO title and meta description lengths, estimated pixel widths and truncation for free.">
+  <link rel="canonical" href="https://www.subhajyoti.com/tools/serp-preview-tool/">
+  <meta property="og:type" content="website"><meta property="og:title" content="Free SERP Preview Tool"><meta property="og:description" content="Preview and refine your search result title and meta description."><meta property="og:url" content="https://www.subhajyoti.com/tools/serp-preview-tool/">
+  <link rel="stylesheet" href="/assets/css/styles.css"><link rel="stylesheet" href="/assets/css/gbp-tool.css"><link rel="stylesheet" href="/assets/css/serp-tool.css">
+  <script src="/assets/js/serp-tool.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.subhajyoti.com/tools/serp-preview-tool/#page","url":"https://www.subhajyoti.com/tools/serp-preview-tool/","name":"Free SERP Preview Tool","mainEntity":{"@id":"https://www.subhajyoti.com/tools/serp-preview-tool/#app"}},{"@type":"WebApplication","@id":"https://www.subhajyoti.com/tools/serp-preview-tool/#app","name":"SERP Preview Tool","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"INR"},"creator":{"@type":"Person","name":"Subhajyoti Karmakar","url":"https://www.subhajyoti.com/about/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.subhajyoti.com/"},{"@type":"ListItem","position":2,"name":"SERP Preview Tool","item":"https://www.subhajyoti.com/tools/serp-preview-tool/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this an exact Google preview?","acceptedAnswer":{"@type":"Answer","text":"No. Google may rewrite snippets, and display widths vary by device and query."}},{"@type":"Question","name":"Are there fixed character limits?","acceptedAnswer":{"@type":"Answer","text":"No fixed character count guarantees full display. The tool estimates truncation using text width."}},{"@type":"Question","name":"Is the SERP preview tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs locally in your browser without an account or API."}}]}]}
+  </script>
+</head>
+<body class="gbp-tool serp-tool">
+  <header class="tool-header"><div class="container"><a class="brand" href="/"><span class="brand-mark">SK</span> Subhajyoti.</a><a href="/tools/utm-builder/">UTM Builder</a></div></header>
+  <main class="container">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Free SEO Tools / SERP Preview Tool</nav>
+    <section class="tool-intro"><p class="eyebrow">FREE ON-PAGE SEO TOOL</p><h1>SERP <span>Preview Tool</span></h1><p>See how your page could appear in search results before publishing.</p><div class="tool-badges"><span>Free to use</span><span>Live preview</span><span>Desktop &amp; mobile</span></div></section>
+    <section class="tool-workspace" aria-label="Search snippet simulator">
+      <form class="tool-panel" id="serp-form"><h2>Search result details</h2><p class="tool-muted">Edit your metadata to update the preview instantly.</p>
+        <label>Page URL<input id="serp-url" type="text" inputmode="url" maxlength="2000" placeholder="https://example.com/services"></label>
+        <label>Site name (optional)<input id="serp-name" maxlength="100" placeholder="Example Company"></label>
+        <label>SEO title<textarea id="serp-title" rows="2" maxlength="500" placeholder="Your SEO title"></textarea></label><p id="title-count" class="serp-count" aria-live="polite"></p>
+        <label>Meta description<textarea id="serp-description" rows="4" maxlength="2000" placeholder="Describe your page in clear, helpful language."></textarea></label><p id="description-count" class="serp-count" aria-live="polite"></p>
+        <label>Search keywords (optional)<input id="serp-keywords" maxlength="200" placeholder="Separate terms with commas"></label>
+        <div class="serp-actions"><button type="button" class="button button-small" id="copy-meta">Copy HTML tags</button><button type="reset" class="serp-secondary">Reset</button><button type="button" class="serp-secondary" id="load-example">Load example</button></div>
+        <p id="serp-status" role="status" class="tool-muted"></p>
+      </form>
+      <section class="tool-panel serp-output"><div class="tool-output-heading"><h2>Search preview</h2><span class="tool-badge">Simulation</span></div><div class="serp-actions serp-switch"><button type="button" class="serp-secondary" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" class="serp-secondary" data-device="mobile" aria-pressed="false">Mobile</button></div>
+        <div class="serp-scroll"><article id="serp-card" class="serp-card" aria-label="Estimated search result"><div class="serp-site"><span class="serp-icon" aria-hidden="true">◎</span><div><div id="preview-name"></div><div id="preview-url" class="serp-url"></div></div></div><div id="preview-title" class="serp-title"></div><div id="preview-description" class="serp-description"></div></article></div>
+        <div class="tool-note"><strong>About this preview</strong><p>Pixel widths are estimates, not Google limits. Search engines can rewrite titles and snippets based on the query, page content and other signals.</p></div>
+        <div class="serp-actions"><button type="button" class="serp-secondary" id="copy-title">Copy title</button><button type="button" class="serp-secondary" id="copy-description">Copy description</button></div>
+      </section>
+    </section>
+    <section class="tool-guide"><h2>How to use the SERP preview tool</h2><ol><li>Enter a page URL, title and meta description.</li><li>Compare desktop and mobile previews and check estimated truncation.</li><li>Copy the metadata into your website or CMS.</li></ol><h2>Frequently asked questions</h2><details><summary>Is this an exact Google preview?</summary><p>No. Google may rewrite snippets, and display widths vary by device and query.</p></details><details><summary>Are there fixed character limits?</summary><p>No fixed character count guarantees full display. The tool estimates truncation using text width.</p></details><details><summary>Is the SERP preview tool free?</summary><p>Yes. It runs locally in your browser without an account or API.</p></details><p class="tool-author">Built by <a href="/about/">Subhajyoti Karmakar</a> · SEO Professional</p><p><a href="/contact/">Need help with on-page SEO? Get in touch.</a></p></section>
+  </main><footer class="tool-footer"><div class="container"><a href="/">Subhajyoti Karmakar</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-and-conditions/">Terms &amp; Conditions</a></div></footer>
+</body></html>

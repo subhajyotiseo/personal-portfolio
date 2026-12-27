@@ -34,6 +34,8 @@ Base URL: https://www.subhajyoti.com/
 
 - [UTM Builder](https://www.subhajyoti.com/tools/utm-builder/): Generate campaign tracking URLs with UTM parameters.
 
+- [SERP Preview Tool](https://www.subhajyoti.com/tools/serp-preview-tool/): Preview search snippets and estimate title and description display widths.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.
