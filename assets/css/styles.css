@@ -435,6 +435,8 @@ body {
 
 .nav-wrap { min-height: 64px; padding-inline: 18px; }
 .brand-mark { border-radius: 999px; }
+.brand .brand-mark:has(img) { width: 48px; height: 48px; flex: 0 0 48px; background: #fff; border-radius: 8px; }
+.brand .brand-mark img { display: block; width: 48px; height: 48px; object-fit: contain; }
 .primary-nav { gap: 22px; }
 .primary-nav > a:not(.button) { color: #31445d; }
 
