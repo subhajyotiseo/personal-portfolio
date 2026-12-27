@@ -5,6 +5,8 @@ const form = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
 
 function closeMenu() {
+  const tools = navigation.querySelector('.free-tools-menu');
+  if (tools) tools.open = false;
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', 'Open navigation menu');
   navigation.classList.remove('open');
@@ -27,7 +29,16 @@ window.addEventListener('resize', () => {
 
 function updateHeader() {
   header.classList.toggle('scrolled', window.scrollY > 12);
+  if (header.getBoundingClientRect().bottom <= 0) {
+    const tools = navigation.querySelector('.free-tools-menu');
+    if (tools) tools.open = false;
+  }
 }
+document.addEventListener('click', event => {
+  const tools = navigation.querySelector('.free-tools-menu');
+  if (tools && !tools.contains(event.target)) tools.open = false;
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
@@ -45,4 +56,3 @@ form.addEventListener('submit', (event) => {
   formStatus.textContent = 'Opening your email app…';
   window.location.href = `mailto:hello@subhajyoti.com?subject=${subject}&body=${body}`;
 });
-
