@@ -4,7 +4,7 @@
 .tool-header .container { min-height: 76px; }
 .tool-breadcrumb { padding-top: 25px; color: var(--muted); font-size: .85rem; }
 .tool-intro { text-align: center; padding: 52px 0 40px; }
-.tool-intro h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 850px; margin: 12px auto 20px; }
+.gbp-tool .tool-intro h1 { display: block; visibility: visible; opacity: 1; color: var(--navy); font-size: clamp(2.4rem, 5vw, 4rem); max-width: 950px; margin: 12px auto 20px; line-height: 1.15; }
 .tool-intro h1 span { color: #367ebf; }
 .tool-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
 .tool-badges span, .tool-badge { background: #eaf3fc; color: var(--navy); border-radius: 6px; padding: 5px 10px; font-size: .8rem; }

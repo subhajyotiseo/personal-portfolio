@@ -34,7 +34,7 @@ Base URL: https://www.subhajyoti.com/
 
 - [UTM Builder](https://www.subhajyoti.com/tools/utm-builder/): Generate campaign tracking URLs with UTM parameters.
 
-- [SERP Preview Tool](https://www.subhajyoti.com/tools/serp-preview-tool/): Preview search snippets and estimate title and description display widths.
+- [Free Google SERP Preview Tool & SERP Snippet Simulator](https://www.subhajyoti.com/tools/serp-preview-tool/): Optimize SEO titles and meta descriptions with desktop and mobile snippet previews, estimated pixel widths and truncation warnings.
 
 ## Optional
 
