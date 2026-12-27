@@ -32,7 +32,7 @@ Base URL: https://www.subhajyoti.com/
 - [GBP Description Generator](https://www.subhajyoti.com/tools/gbp-description-generator/): Quick and AI-assisted business description creation.
 - [LLMs.txt Generator](https://www.subhajyoti.com/tools/llms-txt-generator/): Create and download a curated Markdown website guide.
 
-- [UTM Builder](https://www.subhajyoti.com/tools/utm-builder/): Generate campaign tracking URLs with UTM parameters.
+- [Free UTM Link Builder & UTM Tag Builder for GA4](https://www.subhajyoti.com/tools/utm-builder/): Generate UTM campaign tracking links for email, social media and paid campaigns without signing up.
 
 - [Free Google SERP Preview Tool & SERP Snippet Simulator](https://www.subhajyoti.com/tools/serp-preview-tool/): Optimize SEO titles and meta descriptions with desktop and mobile snippet previews, estimated pixel widths and truncation warnings.
 
