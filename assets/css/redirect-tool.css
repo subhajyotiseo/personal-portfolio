@@ -1,0 +1,12 @@
+.redirect-tool .tool-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.redirect-tool .redirect-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.redirect-tool .redirect-secondary{background:white;border:1px solid var(--line);color:var(--navy);padding:10px 14px;border-radius:7px;cursor:pointer;font-weight:600}
+.redirect-report{border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;overflow-wrap:anywhere}
+.redirect-report h3{font-size:1rem;overflow-wrap:anywhere}
+.redirect-summary{font-weight:700;color:var(--navy);margin:8px 0}
+.redirect-url{overflow-wrap:anywhere;word-break:break-word;font-size:.85rem}
+.redirect-chain{padding-left:24px}
+.redirect-chain li{padding:9px 0;border-bottom:1px solid var(--line)}
+.redirect-chain strong,.redirect-chain span,.redirect-chain small{display:block}
+.redirect-report ul{font-size:.85rem;padding-left:20px}
+@media(max-width:800px){.redirect-tool .tool-workspace{grid-template-columns:1fr}}
