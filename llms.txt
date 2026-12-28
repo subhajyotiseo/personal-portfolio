@@ -40,6 +40,8 @@ Base URL: https://www.subhajyoti.com/
 
 - [Free Bulk URL Redirect Checker – 301, 302 & 404 Checker](https://www.subhajyoti.com/tools/redirect-checker/): Use our free SEO redirect checker to test bulk URLs, trace 301 and 302 redirects, detect 404 errors, identify redirect loops and export reports to CSV.
 
+- [Hreflang Tag Generator](https://www.subhajyoti.com/tools/hreflang-tag-generator/): Generate reciprocal HTML hreflang tags and XML sitemap entries for multilingual and regional pages.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.
