@@ -1,0 +1,7 @@
+.robots-tool .tool-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}
+.robots-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.robots-secondary{background:#fff;color:var(--navy,#1a3e6f);border:1px solid var(--line,#dbe3ef);border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer}
+.robots-tool #robots-text{font-family:Consolas,monospace;white-space:pre;overflow:auto}
+.robots-tester{margin:24px 0}.robots-tester form{max-width:760px}.robots-tester form button{margin:12px 0}
+.robots-result{border:1px solid #dbe3ef;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere}.robots-result strong{display:block}.robots-allowed{color:#17683e}.robots-blocked{color:#a12626}.robots-warning{color:#875600;overflow-wrap:anywhere}
+@media(max-width:800px){.robots-tool .tool-workspace{grid-template-columns:1fr}}
