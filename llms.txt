@@ -36,7 +36,7 @@ Base URL: https://www.subhajyoti.com/
 
 - [Free Google SERP Preview Tool & SERP Snippet Simulator](https://www.subhajyoti.com/tools/serp-preview-tool/): Optimize SEO titles and meta descriptions with desktop and mobile snippet previews, estimated pixel widths and truncation warnings.
 
-- [Schema Markup Generator](https://www.subhajyoti.com/tools/schema-markup-generator/): Generate JSON-LD structured data using interactive schema templates.
+- [Free Schema Markup Generator – Build JSON-LD Online](https://www.subhajyoti.com/tools/schema-markup-generator/): Generate structured data for articles, products, local businesses, FAQs and more without coding.
 
 ## Optional
 
