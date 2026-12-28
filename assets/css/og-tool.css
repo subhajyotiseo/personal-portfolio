@@ -1,0 +1,18 @@
+.og-tool .tool-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.og-tool .og-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.og-secondary{background:white;color:var(--navy);border:1px solid var(--line);border-radius:7px;padding:9px 13px;font-weight:600;cursor:pointer}
+.og-secondary[aria-pressed="true"]{background:var(--navy);color:white}
+.og-card{border:1px solid #d7dce4;border-radius:8px;overflow:hidden;margin:16px 0;background:#fff;font-family:Arial,sans-serif}
+.og-picture-wrap{aspect-ratio:1.91;background:#eaf0f7;display:grid;place-items:center;position:relative;color:var(--muted);overflow:hidden}
+.og-picture-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.og-picture-wrap img[hidden]{display:none}
+.og-card-copy{padding:14px;background:#f5f6f8;overflow-wrap:anywhere}
+.og-card[data-platform="linkedin"] .og-card-copy{background:#f3f2ef}
+.og-card[data-platform="x"] .og-card-copy{background:#fff}
+.og-card.small-card{display:grid;grid-template-columns:120px minmax(0,1fr)}
+.og-card.small-card .og-picture-wrap{aspect-ratio:1}
+.og-card-title{font-weight:700;font-size:1.05rem;color:#202124;line-height:1.35;margin:4px 0}
+.og-card-domain,.og-card-desc{font-size:.84rem;color:#536070}
+.og-tool #og-output{font:.82rem/1.6 Consolas,monospace;white-space:pre}
+.og-counter{font-size:.8rem;color:var(--muted);margin:-10px 0 16px}
+@media(max-width:800px){.og-tool .tool-workspace{grid-template-columns:1fr}}

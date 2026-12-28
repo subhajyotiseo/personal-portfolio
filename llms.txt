@@ -42,6 +42,8 @@ Base URL: https://www.subhajyoti.com/
 
 - [Hreflang Tag Generator](https://www.subhajyoti.com/tools/hreflang-tag-generator/): Generate reciprocal HTML hreflang tags and XML sitemap entries for multilingual and regional pages.
 
+- [Open Graph Preview Tool](https://www.subhajyoti.com/tools/open-graph-preview-tool/): Preview social sharing cards and generate Open Graph and X metadata.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.
