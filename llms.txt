@@ -48,6 +48,8 @@ Base URL: https://www.subhajyoti.com/
 
 - [Robots.txt Generator & Tester](https://www.subhajyoti.com/tools/robots-txt-generator/): Generate, edit and download crawl rules and test URL permissions locally.
 
+- [XML Sitemap Generator](https://www.subhajyoti.com/tools/xml-sitemap-generator/): Generate and download XML sitemaps from up to 500 manually entered or imported website URLs.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.
