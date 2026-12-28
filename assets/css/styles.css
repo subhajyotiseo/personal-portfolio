@@ -114,8 +114,8 @@ p { margin: 0; }
 .free-tools-menu summary { cursor: pointer; list-style: none; white-space: nowrap; }
 .free-tools-menu summary::-webkit-details-marker { display: none; }
 .free-tools-menu summary::after { content: ' ▾'; color: var(--blue); }
-.free-tools-dropdown { position: absolute; top: calc(100% + 14px); left: 0; width: 290px; padding: 8px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-.free-tools-dropdown a { display: block; padding: 12px; border-radius: 6px; text-decoration: none; color: var(--navy); }
+.free-tools-dropdown { position: absolute; top: calc(100% + 14px); left: 0; width: 270px; max-height: min(70vh, 480px); overflow-y: auto; padding: 6px; background: white; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.free-tools-dropdown a { display: block; padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--navy); font-size: .75rem; font-weight: 500; line-height: 1.45; }
 .free-tools-dropdown a:hover, .free-tools-dropdown a:focus-visible { background: var(--blue-light); }
 @media (max-width: 980px) { .free-tools-menu summary { padding: 12px 0; } .free-tools-dropdown { position: static; width: 100%; box-shadow: none; } }
 
@@ -395,6 +395,7 @@ p { margin: 0; }
 .footer-audit:hover { background: #5ca0df; transform: translateY(-2px); }
 .footer-column h2 { margin-bottom: 19px; color: white; font-family: "Inter", Arial, sans-serif; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 .footer-column nav, .footer-contact-list { display: grid; gap: 11px; }
+.footer-column nav[aria-label="Footer free SEO tools"] { gap: 8px; }
 .footer-column a { color: #b9c9d9; font-size: .7rem; text-decoration: none; transition: color 160ms ease; }
 .footer-column a:hover { color: white; }
 .footer-contact-list { margin: 0; font-style: normal; }
