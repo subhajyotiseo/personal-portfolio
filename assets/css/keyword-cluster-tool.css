@@ -1,0 +1,8 @@
+.cluster-tool .tool-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.cluster-tool .cluster-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cluster-secondary{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:7px;padding:9px 13px;font-weight:600;cursor:pointer}
+.cluster-card{border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;overflow-wrap:anywhere}
+.cluster-card h3{font-size:1.05rem}
+.cluster-card ul{font-size:.9rem;padding-left:20px;margin:0}
+.cluster-tool #cluster-results{max-height:700px;overflow:auto}
+@media(max-width:800px){.cluster-tool .tool-workspace{grid-template-columns:1fr}}

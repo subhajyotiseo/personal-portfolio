@@ -44,6 +44,8 @@ Base URL: https://www.subhajyoti.com/
 
 - [Open Graph Preview Tool](https://www.subhajyoti.com/tools/open-graph-preview-tool/): Preview social sharing cards and generate Open Graph and X metadata.
 
+- [Keyword Clustering Tool](https://www.subhajyoti.com/tools/keyword-clustering-tool/): Organize keywords by topic and estimated search intent with Gemini AI or quick clustering.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.
