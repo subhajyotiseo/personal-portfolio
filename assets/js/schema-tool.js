@@ -1,0 +1,55 @@
+(function(){
+  const f=(key,label,kind='text',required=false)=>({key,label,kind,required});
+  const name=f('name','Name','text',true),url=f('url','Page URL','url'),desc=f('description','Description','textarea'),image=f('image','Image URL','url'),date=f('datePublished','Date published','date'),author=f('author.name','Author name'),org=f('publisher.name','Publisher name'),address=[f('address.streetAddress','Street address'),f('address.addressLocality','City'),f('address.addressRegion','Region'),f('address.postalCode','Postal code'),f('address.addressCountry','Country code')];
+  const article=[f('headline','Headline','text',true),url,desc,image,date,f('dateModified','Date updated','date'),author,org];
+  const offer=[f('offers.price','Price','number'),f('offers.priceCurrency','Currency (e.g. INR)'),f('offers.availability','Availability','availability'),f('offers.url','Offer URL','url')];
+  const definitions={
+    Article:article,BlogPosting:article,NewsArticle:article,
+    Person:[name,url,image,desc,f('jobTitle','Job title'),f('worksFor.name','Organization'),f('sameAs','Social profile URLs (one per line)','urls')],
+    Organization:[name,url,desc,f('logo','Logo URL','url'),f('telephone','Telephone'),f('email','Email','email'),...address,f('sameAs','Social profile URLs (one per line)','urls')],
+    LocalBusiness:[name,url,desc,image,f('telephone','Telephone'),f('priceRange','Price range'),...address,f('openingHours','Opening hours (one per line, e.g. Mo-Fr 09:00-17:00)','lines'),f('geo.latitude','Latitude','number'),f('geo.longitude','Longitude','number')],
+    Service:[name,url,desc,f('serviceType','Service type'),f('provider.name','Provider name'),f('areaServed','Service area'),...offer],
+    Product:[name,url,desc,image,f('sku','SKU'),f('brand.name','Brand'),...offer],
+    WebSite:[name,f('url','Website URL','url',true),desc,f('alternateName','Alternate site name'),f('inLanguage','Language code')],
+    WebPage:[name,f('url','Page URL','url',true),desc,f('inLanguage','Language code'),f('isPartOf.name','Website name'),f('isPartOf.url','Website URL','url')],
+    FAQPage:[],BreadcrumbList:[],
+    Event:[name,url,desc,image,f('startDate','Start date and time (ISO 8601, include timezone)','text',true),f('endDate','End date and time (ISO 8601)'),f('location.name','Venue','text',true),...address.map(x=>({...x,key:'location.'+x.key})),f('organizer.name','Organizer'),...offer],
+    VideoObject:[name,f('description','Video description','textarea',true),f('thumbnailUrl','Thumbnail URL','url',true),f('uploadDate','Upload date','date',true),f('duration','Duration (ISO 8601 e.g. PT5M)'),f('contentUrl','Video file URL','url'),f('embedUrl','Embed URL','url')],
+    Recipe:[name,f('image','Recipe image URL','url',true),desc,author,f('prepTime','Preparation time (e.g. PT10M)'),f('cookTime','Cooking time (e.g. PT30M)'),f('recipeYield','Servings'),f('recipeIngredient','Ingredients (one per line)','lines',true),f('recipeInstructions','Instructions (one step per line)','steps',true)],
+    JobPosting:[f('title','Job title','text',true),f('description','Job description','textarea',true),f('datePosted','Date posted','date',true),f('validThrough','Closing date','date'),f('hiringOrganization.name','Hiring organization','text',true),f('hiringOrganization.sameAs','Employer website','url'),f('employmentType','Employment type'),...address.map(x=>({...x,key:'jobLocation.'+x.key})),url],
+    SoftwareApplication:[name,url,desc,f('applicationCategory','Application category'),f('operatingSystem','Operating system'),...offer],
+    Course:[name,desc,url,f('provider.name','Course provider','text',true),f('provider.sameAs','Provider URL','url')],
+    HowTo:[name,desc,image,f('totalTime','Total time (ISO 8601)'),f('step','Steps (one per line)','steps',true)],
+    Review:[f('itemReviewed.name','Reviewed item','text',true),f('itemReviewed.@type','Reviewed item type','reviewType',true),f('author.name','Reviewer name','text',true),f('reviewBody','Actual review text','textarea',true),f('reviewRating.ratingValue','Rating (1–5)','number',true),date]
+  };
+  const nested={author:'Person',publisher:'Organization',worksFor:'Organization',address:'PostalAddress',provider:'Organization',offers:'Offer',brand:'Brand',geo:'GeoCoordinates',isPartOf:'WebSite',location:'Place','location.address':'PostalAddress',organizer:'Organization',hiringOrganization:'Organization',jobLocation:'Place','jobLocation.address':'PostalAddress',reviewRating:'Rating'};
+  function validUrl(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password;}catch{return false;}}
+  function set(obj,key,value){const parts=key.split('.');let node=obj;for(let i=0;i<parts.length-1;i++){const k=parts[i],p=parts.slice(0,i+1).join('.');node[k]??=nested[p]?{'@type':nested[p]}:{};node=node[k];}node[parts.at(-1)]=value;}
+  function generate(type,data={},rows=[]){if(!Object.hasOwn(definitions,type))throw Error('Choose a schema type.');const result={'@context':'https://schema.org','@type':type};
+    if(type==='FAQPage'||type==='BreadcrumbList'){const faq=type==='FAQPage';const clean=rows.map(r=>({first:String(r.first||'').trim(),second:String(r.second||'').trim()})).filter(r=>r.first||r.second);if(clean.length<(faq?1:2))throw Error(faq?'Add at least one question and answer.':'Add at least two breadcrumb items.');if(clean.some(r=>!r.first||!r.second||(!faq&&!validUrl(r.second))))throw Error('Complete every row with valid values.');result[faq?'mainEntity':'itemListElement']=clean.map((r,i)=>faq?{'@type':'Question',name:r.first,acceptedAnswer:{'@type':'Answer',text:r.second}}:{'@type':'ListItem',position:i+1,name:r.first,item:r.second});return result;}
+    for(const field of definitions[type]){const raw=String(data[field.key]??'').trim();if(!raw){if(field.required)throw Error(field.label+' is required.');continue;}let value=raw;
+      if(field.kind==='url'&&!validUrl(raw))throw Error(field.label+' must be an absolute HTTP(S) URL.');
+      if(field.kind==='number'){value=Number(raw);if(!Number.isFinite(value)||field.key.endsWith('.price')&&value<0||field.key==='reviewRating.ratingValue'&&(value<1||value>5)||field.key==='geo.latitude'&&Math.abs(value)>90||field.key==='geo.longitude'&&Math.abs(value)>180)throw Error('Invalid '+field.label);}
+      if(['lines','urls','steps'].includes(field.kind)){value=raw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(field.kind==='urls'&&value.some(s=>!validUrl(s)))throw Error('Enter valid profile URLs.');if(field.kind==='steps')value=value.map(text=>({'@type':'HowToStep',text}));}
+      if(field.kind==='availability'){if(!['InStock','OutOfStock','PreOrder','BackOrder','SoldOut','LimitedAvailability'].includes(raw))throw Error('Choose an availability.');value='https://schema.org/'+raw;}
+      if(field.kind==='reviewType'&&!['Product','Book','Recipe','SoftwareApplication','Movie','Course','LocalBusiness'].includes(raw))throw Error('Choose a reviewed item type.');
+      if(field.kind==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(raw))throw Error('Invalid date.');
+      if(field.key==='offers.priceCurrency'&&!/^[A-Z]{3}$/.test(raw))throw Error('Use a three-letter uppercase currency code.');
+      set(result,field.key,value);
+    }if(result.offers&&(result.offers.price===undefined||!result.offers.priceCurrency))throw Error('Offers require both price and currency.');return result;
+  }
+  function json(value){return JSON.stringify(value,null,2).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');}
+  if(typeof module!=='undefined'){module.exports={definitions,generate,json};return;}
+  const get=id=>document.getElementById(id),type=get('schema-type'),fields=get('schema-fields'),rows=get('schema-rows'),out=get('schema-output'),status=get('schema-status'),form=get('schema-form');
+  for(const key of Object.keys(definitions)){const option=document.createElement('option');option.value=option.textContent=key;type.append(option);}
+  function control(field){const label=document.createElement('label');label.textContent=field.label+(field.required?' *':'');const input=document.createElement(['textarea','lines','urls','steps'].includes(field.kind)?'textarea':['availability','reviewType'].includes(field.kind)?'select':'input');input.name=field.key;input.required=field.required;if(input.tagName==='TEXTAREA')input.rows=3;else if(input.tagName==='SELECT'){for(const choice of ['',...(field.kind==='availability'?['InStock','OutOfStock','PreOrder','BackOrder','SoldOut','LimitedAvailability']:['Product','Book','Recipe','SoftwareApplication','Movie','Course','LocalBusiness'])]){const o=document.createElement('option');o.value=choice;o.textContent=choice||'Select…';input.append(o);}}else{input.type=['url','email','date','number'].includes(field.kind)?field.kind:'text';if(field.kind==='number')input.step='any';}label.append(input);return label;}
+  function addRow(){const faq=type.value==='FAQPage',row=document.createElement('div');row.className='schema-row';row.append(control(f('first',faq?'Question':'Page name')),control(f('second',faq?'Answer':'Page URL',faq?'textarea':'url')));const remove=document.createElement('button');remove.type='button';remove.className='schema-secondary';remove.textContent='Remove item';remove.onclick=()=>{row.remove();invalidate();};row.append(remove);rows.append(row);}
+  function invalidate(){out.value='';get('schema-copy').disabled=true;get('schema-download').disabled=true;status.textContent='Generate markup to preview your changes.';}
+  function change(){fields.replaceChildren(...definitions[type.value].map(control));rows.replaceChildren();const repeat=['FAQPage','BreadcrumbList'].includes(type.value);get('add-row').hidden=!repeat;if(repeat){addRow();if(type.value==='BreadcrumbList')addRow();}invalidate();}
+  type.addEventListener('change',change);form.addEventListener('input',invalidate);get('add-row').onclick=()=>{addRow();invalidate();};
+  get('schema-clear').onclick=change;
+  form.addEventListener('submit',e=>{e.preventDefault();try{const data=Object.fromEntries(new FormData(form));const items=[...rows.children].map(r=>({first:r.querySelector('[name=first]').value,second:r.querySelector('[name=second]').value}));out.value=json(generate(type.value,data,items));get('schema-copy').disabled=get('schema-download').disabled=false;status.textContent='JSON-LD generated. Basic field checks passed; verify eligibility with the external validators.';}catch(error){invalidate();status.textContent=error.message;}});
+  get('schema-copy').onclick=async()=>{try{await navigator.clipboard.writeText('<script type="application/ld+json">\n'+out.value+'\n</script>');status.textContent='HTML script copied.';}catch{out.select();status.textContent='Copy the selected JSON-LD manually.';}};
+  get('schema-download').onclick=()=>{const url=URL.createObjectURL(new Blob([out.value],{type:'application/ld+json'}));const a=document.createElement('a');a.href=url;a.download='schema.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  change();
+})();

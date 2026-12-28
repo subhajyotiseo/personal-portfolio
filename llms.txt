@@ -36,6 +36,8 @@ Base URL: https://www.subhajyoti.com/
 
 - [Free Google SERP Preview Tool & SERP Snippet Simulator](https://www.subhajyoti.com/tools/serp-preview-tool/): Optimize SEO titles and meta descriptions with desktop and mobile snippet previews, estimated pixel widths and truncation warnings.
 
+- [Schema Markup Generator](https://www.subhajyoti.com/tools/schema-markup-generator/): Generate JSON-LD structured data using interactive schema templates.
+
 ## Optional
 
 - [Privacy Policy](https://www.subhajyoti.com/privacy-policy/): Information about data received through the portfolio website and how it is handled.
