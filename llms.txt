@@ -38,7 +38,7 @@ Base URL: https://www.subhajyoti.com/
 
 - [Free Schema Markup Generator – Build JSON-LD Online](https://www.subhajyoti.com/tools/schema-markup-generator/): Generate structured data for articles, products, local businesses, FAQs and more without coding.
 
-- [Redirect Checker](https://www.subhajyoti.com/tools/redirect-checker/): Check HTTP status codes, redirect chains, loops and final URLs with CSV export.
+- [Free Bulk URL Redirect Checker – 301, 302 & 404 Checker](https://www.subhajyoti.com/tools/redirect-checker/): Use our free SEO redirect checker to test bulk URLs, trace 301 and 302 redirects, detect 404 errors, identify redirect loops and export reports to CSV.
 
 ## Optional
 
