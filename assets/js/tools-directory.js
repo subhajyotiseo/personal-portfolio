@@ -1,0 +1,1 @@
+document.getElementById('directory-launch').addEventListener('submit',function(event){event.preventDefault();const select=document.getElementById('directory-choice');if(select.selectedOptions.length)window.location.assign(select.value);});
