@@ -29,6 +29,8 @@ Base URL: https://www.subhajyoti.com/
 
 ## Free SEO Tools
 
+- [Free SEO Tools Directory](https://www.subhajyoti.com/tools/): Browse all 11 tools by category, including technical SEO, on-page SEO, AI and content, local SEO and analytics.
+
 - [GBP Description Generator](https://www.subhajyoti.com/tools/gbp-description-generator/): Quick and AI-assisted business description creation.
 - [LLMs.txt Generator](https://www.subhajyoti.com/tools/llms-txt-generator/): Create and download a curated Markdown website guide.
 

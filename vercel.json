@@ -1,5 +1,7 @@
 {
   "redirects": [
+    {"source":"/tools","destination":"/tools/","statusCode":301},
+    {"source":"/tools/index.html","destination":"/tools/","statusCode":301},
     {
       "source": "/tools/google-business-profile-description-generator",
       "destination": "/tools/gbp-description-generator/",
