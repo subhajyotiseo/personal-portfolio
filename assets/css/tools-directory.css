@@ -1,1 +1,26 @@
-.tools-directory .tool-intro>p:not(.eyebrow){max-width:720px;margin-inline:auto}.directory-categories{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:15px 0 28px}.directory-categories a{padding:10px 14px;background:white;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--navy);font-size:.85rem;font-weight:600}.directory-categories span{color:var(--muted);margin-left:5px}.directory-section{padding:24px 0;scroll-margin-top:24px}.directory-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.directory-heading h2{font-size:clamp(1.4rem,3vw,2rem);margin:0}.directory-heading>span{font-size:.85rem;color:var(--muted)}.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.directory-card{display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 8px 24px #1a3e6f09}.directory-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#eaf3fc;color:#1a3e6f;font-weight:700;font-size:.8rem}.directory-card h3{font-size:1.15rem;margin:16px 0 10px;line-height:1.35}.directory-card h3 a{text-decoration:none;color:var(--navy)}.directory-card p{font-size:.9rem;color:var(--muted);margin:0 0 20px}.directory-link{margin-top:auto;color:#1a3e6f;font-weight:700;font-size:.88rem;text-decoration:none}.directory-link span{margin-left:6px}.directory-link:hover,.directory-card h3 a:hover{text-decoration:underline}.directory-about{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#eaf3fc;border-radius:18px;padding:32px;margin:40px 0 60px}.directory-about h2{font-size:clamp(1.4rem,3vw,2rem);margin:10px 0}.directory-about p{max-width:700px}.directory-about .button{flex:none}@media(max-width:900px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.directory-grid{grid-template-columns:1fr}.directory-about{align-items:flex-start;flex-direction:column;padding:24px}.directory-card{padding:20px}}
+.tools-directory { background: #fff; }
+.tools-directory main.container { max-width: 1080px; }
+.directory-intro { padding: 44px 0 30px; border-bottom: 1px solid var(--line); }
+.directory-intro h1 { color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.035em; }
+.directory-intro p { max-width: 720px; color: #465469; font-size: 1rem; margin: 0 0 10px; }
+.directory-intro .directory-count { font-size: .8rem; color: var(--muted); margin-bottom: 0; }
+.directory-categories { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.directory-categories a { text-decoration: none; color: var(--navy); font-size: .85rem; font-weight: 600; padding: 8px 0; }
+.directory-categories a:hover { text-decoration: underline; }
+.directory-categories span { color: var(--muted); font-weight: 400; margin-left: 3px; }
+.directory-section { padding: 28px 0 12px; scroll-margin-top: 24px; }
+.directory-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.directory-heading h2 { font-size: 1.25rem; line-height: 1.4; margin: 0; letter-spacing: -.015em; }
+.directory-heading > span { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.directory-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.directory-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 19px 20px; background: #fff; }
+.directory-card:hover { border-color: #9eb9d4; background: #fbfcfe; }
+.directory-card h3 { font-size: 1rem; margin: 0 0 7px; line-height: 1.4; letter-spacing: 0; }
+.directory-card h3 a { color: var(--navy); text-decoration: none; }
+.directory-card p { font-size: .88rem; color: #465469; margin: 0 0 14px; line-height: 1.65; }
+.directory-link { align-self: flex-start; margin-top: auto; color: #1a3e6f; font-size: .82rem; font-weight: 600; text-decoration: none; padding: 4px 0; }
+.directory-link span { margin-left: 6px; }
+.directory-link:hover,.directory-card h3 a:hover { text-decoration: underline; }
+.directory-credit { border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; padding-top: 20px; margin: 35px 0 48px; }
+.tools-directory a:focus-visible { outline: 2px solid #4a90d9; outline-offset: 3px; }
+@media(max-width: 600px) { .directory-grid { grid-template-columns: 1fr; } .directory-intro { padding-top: 30px; } .directory-categories { gap: 4px 16px; } .directory-card { padding: 16px; } }
