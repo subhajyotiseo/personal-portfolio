@@ -1,4 +1,5 @@
 {
+  "functions":{"api/mobile-view.js":{"maxDuration":180}},
   "redirects": [
     {"source":"/tools","destination":"/tools/","statusCode":301},
     {"source":"/tools/index.html","destination":"/tools/","statusCode":301},
